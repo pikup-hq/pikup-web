@@ -1,5 +1,6 @@
-import { type CSSProperties, type ReactNode, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Phone } from "~/components/ui/Phone";
+import { Plate } from "~/components/ui/Plate";
 import { StoreButtons } from "~/components/ui/StoreButtons";
 
 const at = (vars: Record<string, string | number>) => vars as CSSProperties;
@@ -20,12 +21,12 @@ const RingingPhone = () => (
   </span>
 );
 
-function Note({ n, icon, title, text, className }: { n: number; icon: ReactNode; title: string; text: ReactNode; className: string }) {
+function Note({ n, icon, title, text, side }: { n: 1 | 2 | 3 | 4; icon: ReactNode; title: string; text: ReactNode; side: "left" | "right" }) {
   return (
-    <div aria-hidden="true" className={`note absolute z-10 ${className}`} style={at({ "--note": `note-${n}` })}>
-      <div className="drift flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 text-left shadow-float" style={at({ "--i": n })}>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-peach text-pikup">{icon}</span>
-        <span className="text-sm leading-tight whitespace-nowrap">
+    <div aria-hidden="true" className={`note absolute z-10 ${side === "left" ? "top-[58%] left-3 md:top-[44%] md:right-[calc(50%+6.25rem)] md:left-auto lg:right-[calc(50%+11.5rem)]" : "top-[79%] right-3 md:top-[62%] md:right-auto md:left-[calc(50%+6.25rem)] lg:left-[calc(50%+11.5rem)]"}`} style={at({ "--note": `note-${n}` })} data-note={n}>
+      <div className="flex items-center gap-3 rounded-2xl bg-white py-3 pr-5 pl-3 text-left shadow-float xl:gap-4 xl:rounded-3xl xl:py-4 xl:pr-7 xl:pl-4">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-peach text-pikup xl:h-13 xl:w-13 xl:rounded-2xl">{icon}</span>
+        <span className="text-sm leading-snug whitespace-nowrap xl:text-lg xl:leading-snug">
           <b className="block">{title}</b>
           <span className="text-slate">{text}</span>
         </span>
@@ -35,13 +36,12 @@ function Note({ n, icon, title, text, className }: { n: number; icon: ReactNode;
 }
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+  <svg viewBox="0 0 24 24" className="h-5 w-5 xl:h-6 xl:w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
 
 export function Hero() {
-  const [paused, setPaused] = useState(false);
   return (
-    <section data-paused={paused} className="wrap pt-12 text-center md:pt-20">
+    <section className="wrap pt-10 text-center md:pt-16">
       <p className="rise font-bold text-slate">Food delivery in Ikole-Ekiti</p>
       <h1 className="mt-4 text-[clamp(2.7rem,12.4vw,7.5rem)] leading-[0.98]">
         <span className="roll">
@@ -59,27 +59,25 @@ export function Hero() {
       </p>
       <div className="rise mt-8" style={at({ "--d": "0.16s" })}><StoreButtons center /></div>
 
-      <div className="rise relative mt-12 h-[27rem] overflow-hidden rounded-stage bg-pikup md:mt-16 md:h-[39rem]" style={at({ "--d": "0.24s" })}>
+      {/* One order, from craving to door. The phone changes screen as the messages arrive, one on each side.
+          The block has no entrance movement: that would make the hidden screens count as late main content. */}
+      <div className="relative mt-12 h-[28rem] overflow-hidden rounded-stage bg-pikup md:mt-14 md:h-[36rem] lg:h-[40rem]">
         {[0, 1, 2].map((i) => (
-          <span key={i} aria-hidden="true" className="ring-out absolute top-[22%] left-1/2 -ml-72 h-[36rem] w-[36rem] rounded-full border-[3px] border-white/70 opacity-0" style={at({ "--i": i })} />
+          <span key={i} aria-hidden="true" className="ring-out absolute top-1/2 left-1/2 -mt-72 -ml-72 h-[36rem] w-[36rem] rounded-full border-[3px] border-white/70 opacity-0" style={at({ "--i": i })} />
         ))}
-        <div className="sink absolute inset-0 flex justify-center pt-12 md:pt-16">
-          <Phone src="/app/menu.webp" alt="" className="fan-left absolute top-32 left-[8%] hidden w-64 -rotate-6 lg:block" />
-          <Phone src="/app/track.webp" alt="" className="fan-right absolute top-32 right-[8%] hidden w-64 rotate-6 lg:block" />
-          <Phone src="/app/home.webp" alt="The Pikup app, showing food spots nearby" eager className="relative w-60 self-start md:w-80" />
+        <Plate food="jollof" className="absolute -bottom-24 -left-24 w-56 md:-bottom-28 md:-left-28 md:w-80 lg:-bottom-32 lg:-left-24 lg:w-[26rem]" />
+        <Plate food="egusi" back className="absolute -top-24 -right-24 w-52 md:-top-28 md:-right-28 md:w-80 lg:-top-32 lg:-right-24 lg:w-[26rem]" />
+        <div className="sink absolute inset-0 flex justify-center pt-12 md:pt-14">
+          <div className="relative w-60 self-start md:w-72 lg:w-[21rem]">
+            <Phone src="/app/home.webp" alt="The Pikup app, showing food spots nearby" eager />
+            <Phone src="/app/meal.webp" alt="" className="screen-2 absolute inset-0" />
+            <Phone src="/app/track.webp" alt="" className="screen-3 absolute inset-0" />
+          </div>
         </div>
-        <Note n={1} title="Order placed" text="Jollof, extra plantain" icon={icon("M5 12.5 10 17l9-10")} className="top-[30%] left-3 md:top-[20%] md:left-[22%]" />
-        <Note n={2} title="In the kitchen" text="Something smells good" icon={icon("M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM9 3v4M15 3v4")} className="top-[46%] right-3 md:top-[50%] md:right-[17%]" />
-        <Note n={3} title="Rider on the way" text="Find your slippers" icon={icon("M5 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0M15 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0M10 18h5l2-8h-4M5 10h5l3 8")} className="top-[62%] left-3 md:top-[60%] md:left-[20%]" />
-        <Note n={4} title="Open door" text={<>Your code is <b className="text-navy">5636</b></>} icon={icon("M6 21V4h12v17M3 21h18M14 12h.01")} className="top-[78%] right-3 md:top-[77%] md:right-[22%]" />
-        <button
-          type="button"
-          onClick={() => setPaused(!paused)}
-          aria-label={paused ? "Play animation" : "Pause animation"}
-          className="absolute top-4 right-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-white/90 motion-reduce:hidden"
-        >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true"><path d={paused ? "M7 4v16l13-8z" : "M6 4h4v16H6zM14 4h4v16h-4z"} /></svg>
-        </button>
+        <Note n={1} side="left" title="Order placed" text="Jollof, extra plantain" icon={icon("M5 12.5 10 17l9-10")} />
+        <Note n={2} side="right" title="In the kitchen" text="Something smells good" icon={icon("M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM9 3v4M15 3v4")} />
+        <Note n={3} side="left" title="Rider on the way" text="Find your slippers" icon={icon("M5 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0M15 18a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0M10 18h5l2-8h-4M5 10h5l3 8")} />
+        <Note n={4} side="right" title="Open door" text={<>Your code is <b className="text-navy">5636</b></>} icon={icon("M6 21V4h12v17M3 21h18M14 12h.01")} />
       </div>
     </section>
   );

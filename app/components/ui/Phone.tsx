@@ -11,7 +11,7 @@ export function Phone({ src, alt, className = "", eager = false }: PhoneProps) {
           width={660}
           height={1431}
           loading={eager ? "eager" : "lazy"}
-          fetchPriority={eager ? "high" : "auto"}
+          fetchPriority={eager ? "high" : "low"}
           className="block h-auto w-full rounded-[13.5%/6.2%] bg-mist"
         />
         <span aria-hidden="true" className="absolute top-[3%] left-1/2 h-[2.9%] w-[29%] -translate-x-1/2 rounded-full bg-black" />

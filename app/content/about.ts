@@ -7,6 +7,17 @@ export const values = [
 ] as const;
 
 export const founders = [
-  { name: "Akintunde Owojori", role: "Co-founder and CEO", bio: "Quirky nerd, software engineer and chess player. No longer hungry." },
-  { name: "Oluwayimika Michael", role: "Co-founder and Engineering Lead", bio: "Fellow nerd and mechatronics engineering graduate." },
+  { name: "Akintunde Owojori", role: "Co-founder and CEO", bio: "Quirky nerd, software engineer and chess player. No longer hungry.", photo: "/team/founder-1.webp" },
+  { name: "Oluwayimika Michael", role: "Co-founder and Engineering Lead", bio: "Fellow nerd and mechatronics engineering graduate.", photo: "/team/founder-2.webp" },
 ] as const;
+
+/** Everyone else. Add `role`, or `photo` with a picture in public/team, and the card changes by itself. */
+export const team: readonly { name: string; role?: string; photo?: string }[] = [
+  { name: "Xela" },
+  { name: "Kisira" },
+  { name: "Sarah" },
+  { name: "Temitayo" },
+  { name: "Boluwatife" },
+  { name: "Peter" },
+  { name: "Handy" },
+];

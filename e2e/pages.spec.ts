@@ -49,3 +49,15 @@ for (const path of PAGES) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+test("About shows both founders with their photos, and everyone on the team", async ({ page }) => {
+  await page.goto("/about");
+  for (const name of ["Akintunde Owojori", "Oluwayimika Michael"]) {
+    const photo = page.getByRole("img", { name });
+    await photo.evaluate((el) => el.scrollIntoView());
+    await expect.poll(() => photo.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.getByRole("heading", { name })).toBeVisible();
+  }
+  for (const name of ["Xela", "Kisira", "Sarah", "Temitayo", "Boluwatife", "Peter", "Handy"])
+    await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+});
