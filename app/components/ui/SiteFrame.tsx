@@ -97,6 +97,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             {legal.map(([label, to]) => <li key={to}><Link to={to} className={quiet}>{label}</Link></li>)}
             <li><a className={quiet} href={facts.social.x}>X</a></li>
             <li><a className={quiet} href={facts.social.instagram}>Instagram</a></li>
+            <li><a className={quiet} href={facts.social.linkedin}>LinkedIn</a></li>
           </ul>
         </div>
       </footer>

@@ -43,6 +43,16 @@ test("the order messages take turns without covering each other or leaving the p
   }
 });
 
+test("the footer leads to Pikup's social pages, and search engines are told about them", async ({ page }) => {
+  await page.goto("/");
+  const pages = { X: "https://x.com/pikuphq", Instagram: "https://www.instagram.com/pikuphq", LinkedIn: "https://www.linkedin.com/company/pikup-hq/" };
+  const searchData = (await page.locator('script[type="application/ld+json"]').allTextContents()).join();
+  for (const [name, url] of Object.entries(pages)) {
+    await expect(page.getByRole("contentinfo").getByRole("link", { name, exact: true })).toHaveAttribute("href", url);
+    expect(searchData).toContain(url);
+  }
+});
+
 test("questions open and close", async ({ page }) => {
   await page.goto("/");
   const answer = page.getByText("Oye, Ado and Ido are next.");

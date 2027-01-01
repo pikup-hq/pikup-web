@@ -13,6 +13,7 @@ export const facts = {
   social: {
     x: "https://x.com/pikuphq",
     instagram: "https://www.instagram.com/pikuphq",
+    linkedin: "https://www.linkedin.com/company/pikup-hq/",
   },
   stores: {
     ios: "https://apps.apple.com/ng/app/pikup/id6757652766",
