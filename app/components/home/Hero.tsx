@@ -60,7 +60,7 @@ export function Hero() {
       <div className="rise mt-8" style={at({ "--d": "0.16s" })}><StoreButtons center /></div>
 
       {/* One order, from craving to door. The phone changes screen as the messages arrive, one on each side.
-          The block has no entrance movement: that would make the hidden screens count as late main content. */}
+          Hidden screens are a hair smaller and the block has no entrance movement, so browsers never count them as late main content. */}
       <div className="relative mt-12 h-[28rem] overflow-hidden rounded-stage bg-pikup md:mt-14 md:h-[36rem] lg:h-[40rem]">
         {[0, 1, 2].map((i) => (
           <span key={i} aria-hidden="true" className="ring-out absolute top-1/2 left-1/2 -mt-72 -ml-72 h-[36rem] w-[36rem] rounded-full border-[3px] border-white/70 opacity-0" style={at({ "--i": i })} />
@@ -70,8 +70,8 @@ export function Hero() {
         <div className="sink absolute inset-0 flex justify-center pt-12 md:pt-14">
           <div className="relative w-60 self-start md:w-72 lg:w-[21rem]">
             <Phone src="/app/home.webp" alt="The Pikup app, showing food spots nearby" eager />
-            <Phone src="/app/meal.webp" alt="" className="screen-2 absolute inset-0" />
-            <Phone src="/app/track.webp" alt="" className="screen-3 absolute inset-0" />
+            <Phone src="/app/meal.webp" alt="" className="screen-2 absolute inset-0 scale-[0.99]" />
+            <Phone src="/app/track.webp" alt="" className="screen-3 absolute inset-0 scale-[0.99]" />
           </div>
         </div>
         <Note n={1} side="left" title="Order placed" text="Jollof, extra plantain" icon={icon("M5 12.5 10 17l9-10")} />
