@@ -1,10 +1,14 @@
 // Runs after the build: writes 404.html, sitemap.xml, robots.txt and llms.txt from the built pages.
-import { copyFile, readFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE_URL, facts } from "../app/content/facts.ts";
+import { NO_POSTS } from "../app/lib/no-posts.ts";
 
 const OUT = fileURLToPath(new URL("../build/client", import.meta.url));
+
+// Only there so an empty blog can be built. See react-router.config.ts.
+for (const name of [NO_POSTS, `${NO_POSTS}.data`]) await rm(join(OUT, "blog", name), { recursive: true, force: true });
 
 const files = (await readdir(OUT, { recursive: true })).filter((f) => f.endsWith("index.html"));
 const pages = [];

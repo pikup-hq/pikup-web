@@ -4,6 +4,7 @@ import { LoadFailed } from "~/components/ui/LoadFailed";
 import { MissedCall } from "~/components/ui/MissedCall";
 import { button } from "~/components/ui/button";
 import { SITE_URL } from "~/content/facts";
+import { NO_POSTS } from "~/lib/no-posts";
 import { type Post, fetchPost, postDate } from "~/lib/posts";
 import { breadcrumbLd, organizationLd, pageMeta } from "~/lib/seo";
 import type { Route } from "./+types/blog-post";
@@ -35,13 +36,13 @@ export const meta = ({ loaderData }: Route.MetaArgs) => {
   });
 };
 
-const load = async (slug: string): Promise<{ post: Post }> => {
+const load = async (slug: string): Promise<{ post: Post | null }> => {
   const post = await fetchPost(slug);
   if (!post) throw data("Post not found", { status: 404 });
   return { post };
 };
 
-export const loader = ({ params }: Route.LoaderArgs) => load(params.slug);
+export const loader = async ({ params }: Route.LoaderArgs) => (params.slug === NO_POSTS ? { post: null } : load(params.slug));
 
 // Gets the newest version, so edits and unpublished posts are right before the next build.
 // A page that was built ahead still shows its own copy if the API can't be reached.
@@ -60,6 +61,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 }
 
 export default function BlogPost({ loaderData: { post } }: Route.ComponentProps) {
+  if (!post) return <MissedCall />;
   return (
     <article className="wrap pt-12 md:pt-20">
       <header className="mx-auto max-w-3xl">
