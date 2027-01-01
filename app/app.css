@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("./fonts/satoshi.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* The whole look lives here. Pages use these names, never their own colours or sizes. */
+@theme {
+  --color-pikup: #fe7622;
+  --color-peach: #fff0e6;
+  --color-navy: #191c2f;
+  --color-slate: #5b5f75;
+  --color-mist: #f6f6f8;
+  --color-line: #e8e8ee;
+  --color-leaf: #12833f;
+  --color-alarm: #c0271a;
+  --font-sans: "Satoshi", system-ui, sans-serif;
+  --tracking-display: -0.045em;
+  --radius-card: 1.75rem;
+  --radius-stage: 2.5rem;
+  --shadow-float: 0 18px 40px -14px rgb(25 28 47 / 0.28);
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-white font-sans text-navy antialiased; }
+  h1, h2, h3 { @apply font-black tracking-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  /* Satoshi has no Yoruba tone marks, so these words use the device's own font. */
+  [lang="yo"] { font-family: system-ui, sans-serif; }
+  button, summary, label { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 3px; border-radius: 0.5rem; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-7xl px-5 md:px-8; }
+/* Three heading sizes: one per page, one per section, one per card. */
+@utility title-page { @apply text-[3.1rem] leading-[0.95] md:text-8xl; }
+@utility title-section { @apply text-[2.6rem] leading-none md:text-6xl; }
+@utility title-card { @apply text-3xl leading-[1.05] md:text-4xl; }
+@utility section-gap { @apply pt-24 md:pt-36; }
+
+/* Long text: legal pages and blog posts. */
+@layer components {
+  .prose { @apply text-lg leading-relaxed text-slate; }
+  .prose > * + *, .prose section > * + * { @apply mt-5; }
+  .prose section + section { @apply mt-14; }
+  .prose h2 { @apply text-3xl leading-tight text-navy; }
+  .prose > h2 { @apply mt-12; }
+  .prose h3 { @apply mt-8 text-2xl leading-tight text-navy; }
+  .prose strong { @apply font-bold text-navy; }
+  .prose a { @apply font-medium text-navy underline underline-offset-4; }
+  .prose ul { @apply list-disc space-y-2 pl-6; }
+  .prose ol { @apply list-decimal space-y-2 pl-6; }
+  .prose blockquote { @apply border-l-4 border-pikup pl-5 text-2xl font-bold tracking-tight text-navy; }
+  .prose img { @apply rounded-card; }
+  .prose pre { @apply overflow-x-auto rounded-2xl bg-mist p-5 text-base; }
+}
+
+/* Cards that slide over the one before. On short screens they simply follow each other, so nothing is cut off. */
+@media (min-height: 46rem) {
+  .stack > * { position: sticky; top: calc(5.5rem + var(--i) * 1rem); }
+}
+
+/* Headline that swaps its first line. Every line sits in the same place, so nothing below it moves. */
+.roll { display: grid; clip-path: inset(-0.05em -1em -0.22em); }
+.roll > * { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 0.2em; white-space: nowrap; }
+.roll > * + * { visibility: hidden; }
+.roll [data-word]::before { content: attr(data-word); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.8s var(--ease-out-soft) backwards; animation-delay: var(--d, 0s); }
+
+  .roll > * { animation: roll 15s infinite backwards; animation-delay: calc(var(--i) * 3s); }
+  .roll > :first-child { animation-name: roll-first; }
+
+  .ring-out { animation: ring-out 4.5s linear infinite; animation-delay: calc(var(--i) * -1.5s); }
+  .wiggle { animation: wiggle 3s ease-in-out infinite; }
+
+  /* One order on a 16 second loop: messages take turns on each side while the phone changes screen. */
+  .note { animation: var(--note) 16s infinite both; }
+  .screen-2 { animation: screen-2 16s infinite both; }
+  .screen-3 { animation: screen-3 16s infinite both; }
+  .plate { animation: turn 60s linear infinite; }
+
+  .ride { offset-path: path("M-20 250C150 250 130 110 320 110s190 150 380 150 190-190 360-190 120 60 220 60"); animation: ride 9s ease-in-out infinite; }
+
+  .snap-1 { animation: snap 0.9s 0.5s var(--ease-out-soft) backwards; }
+  .snap-2 { animation: snap 0.9s 0.7s var(--ease-out-soft) backwards; }
+  .ride-home { offset-path: path("M-20 230C80 230 70 110 170 110s80 120 180 120 90-170 230-170"); animation: ride 7s ease-in-out infinite; }
+
+  .marquee { animation: marquee var(--speed, 48s) linear infinite; }
+  .marquee-frame:hover .marquee, .marquee-frame:focus-within .marquee { animation-play-state: paused; }
+
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .climb { animation: climb linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    .sink { animation: sink linear both; animation-timeline: view(); animation-range: exit -40% exit 100%; }
+    .read { view-timeline: --read; }
+    .read-word { animation: read linear both; animation-timeline: --read; animation-range: cover calc(22% + var(--i) * 1.5%) cover calc(28% + var(--i) * 1.5%); }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes climb { from { transform: translateY(90px); } }
+@keyframes sink { to { transform: translateY(60px); } }
+@keyframes read { from { opacity: 0.35; } }
+@keyframes roll {
+  0% { visibility: visible; opacity: 0; transform: translateY(75%); }
+  3%, 18% { visibility: visible; opacity: 1; transform: none; }
+  21% { visibility: visible; opacity: 0; transform: translateY(-75%); }
+  21.01%, 100% { visibility: hidden; opacity: 0; transform: translateY(-75%); }
+}
+/* Already in place on the first look, then it leaves and comes back. */
+@keyframes roll-first {
+  0%, 18% { opacity: 1; transform: none; }
+  21% { opacity: 0; transform: translateY(-75%); }
+  21.01%, 99.9% { opacity: 0; transform: translateY(75%); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ring-out { from { opacity: 0.5; transform: scale(0.55); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes wiggle { 0%, 60%, 100% { transform: none; } 65%, 75%, 85% { transform: rotate(-14deg); } 70%, 80%, 90% { transform: rotate(14deg); } }
+@keyframes snap { from { opacity: 0; transform: translateY(120px) rotate(16deg) scale(0.8); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes screen-2 { 0%, 17% { opacity: 0; } 20%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes screen-3 { 0%, 42% { opacity: 0; } 45%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes note-1 { 0%, 28% { opacity: 0; transform: translateY(24px) scale(0.85); } 31%, 58% { opacity: 1; transform: none; } 60%, 100% { opacity: 0; transform: translateY(-16px) scale(0.95); } }
+@keyframes note-2 { 0%, 44% { opacity: 0; transform: translateY(24px) scale(0.85); } 47%, 75% { opacity: 1; transform: none; } 77%, 100% { opacity: 0; transform: translateY(-16px) scale(0.95); } }
+@keyframes note-3 { 0%, 61% { opacity: 0; transform: translateY(24px) scale(0.85); } 64%, 96% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: translateY(-16px) scale(0.95); } }
+@keyframes note-4 { 0%, 78% { opacity: 0; transform: translateY(24px) scale(0.85); } 81%, 96% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: translateY(-16px) scale(0.95); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  /* The still version shows the start and the end of the order. */
+  [data-note="2"], [data-note="3"], .screen-2, .screen-3 { display: none; }
+}
