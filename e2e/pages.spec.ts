@@ -52,8 +52,9 @@ for (const path of PAGES) {
 
 test("About shows both founders with their photos, and everyone on the team", async ({ page }) => {
   await page.goto("/about");
-  for (const name of ["Akintunde Owojori", "Oluwayimika Michael"]) {
+  for (const [name, file] of [["Akintunde Owojori", "akintunde"], ["Oluwayimika Michael", "oluwayimika"]]) {
     const photo = page.getByRole("img", { name });
+    await expect(photo).toHaveAttribute("src", `/team/${file}.webp`);
     await photo.evaluate((el) => el.scrollIntoView());
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
     await expect(page.getByRole("heading", { name })).toBeVisible();
