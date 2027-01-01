@@ -32,4 +32,9 @@ Browser tests use the Chrome already on your computer.
 - The Satoshi font is downloaded when you start or build. Its licence doesn't allow a copy in a public repository.
 - `npm run qr -- poster-name` makes a QR code for one poster in `public/qr/`.
 - `node scripts/make-images.mjs` remakes the sharing picture and app icon. Start the development server first.
-- The host must serve `build/client`, and `404.html` with a 404 status for unknown addresses.
+
+## How it goes live
+
+AWS Amplify builds each push to the live branch with `amplify.yml`. `npm run build:host` puts the built site and the small server in `scripts/server.mjs` into `.amplify-hosting`, the layout Amplify runs. The server sends redirects, clean addresses and real 404s, and the browser tests use the same one.
+
+The API must be live first: the build reads blog posts from it and stops if it can't. When a build stops, the site that is already live stays up.

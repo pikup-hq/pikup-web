@@ -14,3 +14,4 @@ npm-debug.log*
 
 # Licensed font, fetched by scripts/get-font.mjs
 app/fonts/
+.amplify-hosting/
