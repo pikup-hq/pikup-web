@@ -14,7 +14,9 @@ test.describe("iPhone", () => {
   test.use({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15" });
   test("goes to the App Store", async ({ page }) => {
     const visits = await watchStores(page);
+    const counted = page.waitForRequest(/site\/events/);
     await page.goto("/get?from=ikole-gate").catch(() => {});
+    expect((await counted).url()).toContain("event=qr_visit&source=ikole-gate&store=ios");
     await expect.poll(() => visits[0]).toContain("apps.apple.com");
   });
 });
@@ -37,5 +39,8 @@ test.describe("laptop", () => {
     await expect(page.getByRole("link", { name: "Get on iPhone" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Get on Android" })).toBeVisible();
     expect(visits).toEqual([]);
+    const counted = page.waitForRequest(/event=store_click/);
+    await page.getByRole("link", { name: "Get on Android" }).click();
+    expect((await counted).url()).toContain("store=android&source=get");
   });
 });

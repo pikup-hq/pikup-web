@@ -17,12 +17,17 @@ test.describe("search and sharing", () => {
   test("the sitemap lists real pages with their official address", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-    expect(urls).toContain("https://pikup.com.ng");
+    expect(urls).toEqual(expect.arrayContaining(["https://pikup.com.ng", "https://pikup.com.ng/food-delivery/ikole-ekiti", "https://pikup.com.ng/blog/where-to-eat"]));
+    const titles = new Set<string>();
     for (const url of urls) {
       const res = await request.get(new URL(url).pathname);
       expect(res.status(), url).toBe(200);
-      expect(await res.text()).toContain(`<link rel="canonical" href="${url}"/>`);
+      const html = await res.text();
+      expect(html).toContain(`<link rel="canonical" href="${url}"/>`);
+      expect(html.match(/<h1/g), url).toHaveLength(1);
+      titles.add(html.match(/<title>(.*?)<\/title>/)![1]);
     }
+    expect(titles.size, "every page has its own title").toBe(urls.length);
     expect(xml).not.toContain("/get");
     expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://pikup.com.ng/sitemap.xml");
   });
@@ -44,6 +49,7 @@ test.describe("search and sharing", () => {
   test("the key words are in the page before any script runs", async ({ request }) => {
     const html = await (await request.get("/")).text();
     expect(html).toContain("Food delivery in Ikole-Ekiti");
-    expect(html).toContain("Your stomach is calling. Pikup.");
+    const headline = html.match(/<h1.*?<\/h1>/s)![0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    expect(headline).toBe("Your stomach is calling. Pikup.");
   });
 });

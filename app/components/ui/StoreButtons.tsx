@@ -1,4 +1,7 @@
+import { useLocation } from "react-router";
 import { facts } from "~/content/facts";
+import { countStoreClick } from "~/lib/track";
+import { button } from "./button";
 
 const Apple = () => (
   <svg viewBox="0 0 384 512" className="h-5 w-5" fill="currentColor" aria-hidden="true">
@@ -15,13 +18,12 @@ const Play = () => (
   </svg>
 );
 
-const button = "inline-flex items-center gap-2.5 rounded-2xl px-5 py-3.5 font-bold transition-transform hover:-translate-y-0.5";
-
 export function StoreButtons({ center = false }: { center?: boolean }) {
+  const { pathname } = useLocation();
   return (
     <div className={`flex flex-wrap gap-3 ${center ? "justify-center" : ""}`}>
-      <a href={facts.stores.ios} className={`${button} bg-navy text-white`}><Apple />Get on iPhone</a>
-      <a href={facts.stores.android} className={`${button} bg-white text-navy ring-1 ring-line`}><Play />Get on Android</a>
+      <a href={facts.stores.ios} onClick={() => countStoreClick("ios", pathname)} className={button("dark")}><Apple />Get on iPhone</a>
+      <a href={facts.stores.android} onClick={() => countStoreClick("android", pathname)} className={button("light")}><Play />Get on Android</a>
     </div>
   );
 }

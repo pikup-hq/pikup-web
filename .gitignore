@@ -11,3 +11,6 @@ npm-debug.log*
 .env.*
 !.env.example
 *.tsbuildinfo
+
+# Licensed font, fetched by scripts/get-font.mjs
+app/fonts/

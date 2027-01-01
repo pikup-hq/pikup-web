@@ -13,7 +13,7 @@ export default tseslint.config(
   {
     files: ["scripts/**", "test/**"],
     languageOptions: {
-      globals: { process: "readonly", console: "readonly", URL: "readonly", fetch: "readonly" },
+      globals: { process: "readonly", console: "readonly", URL: "readonly", fetch: "readonly", AbortSignal: "readonly", Buffer: "readonly" },
     },
   },
 );

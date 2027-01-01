@@ -1,8 +1,14 @@
 import type { Config } from "@react-router/dev/config";
+import { API_URL, fetchSlugs } from "./scripts/posts-at-build";
 
 export default {
   // Plain files only: every page is built ahead of time and served from the CDN.
   ssr: false,
-  // "/404" matches no real page, so it builds the "Missed call" page the host shows for unknown addresses.
-  prerender: ({ getStaticPaths }) => [...getStaticPaths(), "/404"],
+  async prerender({ getStaticPaths }) {
+    if (!API_URL) throw new Error("Set VITE_API_URL to the Pikup API before building.");
+    // If the API can't be reached the build stops, so the site is never published with its blog missing.
+    const slugs = await fetchSlugs();
+    // "/404" matches no real page, so it builds the "Missed call" page the host shows for unknown addresses.
+    return [...getStaticPaths(), ...slugs.map((slug) => `/blog/${slug}`), "/404"];
+  },
 } satisfies Config;

@@ -7,15 +7,16 @@ test("the store buttons lead to Pikup's own listings", async ({ page }) => {
   await expect(main.getByRole("link", { name: "Get on Android" }).first()).toHaveAttribute("href", /com\.pikuphq\.pikupuser/);
 });
 
-test("every picture loads, and every menu link has a section", async ({ page }) => {
+test("every picture loads, and every menu and footer link has a page", async ({ page }) => {
   await page.goto("/");
   for (const img of await page.locator("img:visible").all()) {
-    await img.scrollIntoViewIfNeeded();
+    // Some pictures never stop moving, so this can't wait for them to settle.
+    await img.evaluate((el) => el.scrollIntoView());
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth), { message: await img.getAttribute("src") ?? "" }).toBeGreaterThan(0);
   }
-  const links = await page.locator('header a[href*="#"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")!.split("#")[1]));
-  expect(links.length).toBeGreaterThan(3);
-  for (const id of links) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  const links = new Set(await page.locator('a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")!)));
+  expect(links.size).toBeGreaterThan(12);
+  for (const link of links) expect((await page.request.get(link)).status(), link).toBe(200);
 });
 
 test("questions open and close", async ({ page }) => {

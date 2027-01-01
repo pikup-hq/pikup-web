@@ -63,6 +63,14 @@ export const organizationLd = {
   sameAs: [...Object.values(facts.social), ...Object.values(facts.stores)],
 };
 
+/** Where an inner page sits in the site. Search engines show it above the title. */
+export const breadcrumbLd = (...steps: [name: string, path: string][]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [["Home", "/"] as const, ...steps].map(([name, path], i) => ({
+    "@type": "ListItem", position: i + 1, name, item: absoluteUrl(path),
+  })),
+});
+
 export const websiteLd = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,

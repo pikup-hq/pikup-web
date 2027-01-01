@@ -15,6 +15,9 @@ export default defineConfig({
     { name: "phone", use: { ...devices["Pixel 7"], channel } },
     { name: "laptop", use: { ...devices["Desktop Chrome"], channel } },
   ],
-  // Tests run against the built site. Run "npm run build" first.
-  webServer: { command: "npm run preview", env: { PORT: String(PORT) }, port: PORT, reuseExistingServer: false },
+  // Tests run against the built site. Run "npm run build:test" first.
+  webServer: [
+    { command: "node scripts/stub-api.mjs", port: 4174, reuseExistingServer: false },
+    { command: "npm run preview", env: { PORT: String(PORT) }, port: PORT, reuseExistingServer: false },
+  ],
 });

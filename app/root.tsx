@@ -3,11 +3,11 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse }
 import type { Route } from "./+types/root";
 import { MissedCall } from "./components/ui/MissedCall";
 import { SiteFrame } from "./components/ui/SiteFrame";
-import senFont from "@fontsource-variable/sen/files/sen-latin-wght-normal.woff2?url";
+import satoshi from "./fonts/satoshi.woff2?url";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "preload", as: "font", type: "font/woff2", href: senFont, crossOrigin: "anonymous" },
+  { rel: "preload", as: "font", type: "font/woff2", href: satoshi, crossOrigin: "anonymous" },
   { rel: "icon", type: "image/svg+xml", href: "/brand/icon.svg" },
   { rel: "apple-touch-icon", href: "/brand/icon.png" },
 ];
