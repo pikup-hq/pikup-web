@@ -1,40 +1,30 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Pikup website
 
-## Getting Started
+The public website at [pikup.com.ng](https://pikup.com.ng). Built with Vite, React Router and Tailwind CSS. Every page is built ahead of time into plain files.
 
-First, run the development server:
+## Run it
+
+Needs Node 22.22 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Check it
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm test` | Logic tests |
+| `npm run build` | Builds the site into `build/client` |
+| `npm run test:browser` | Browser tests against the built site. Build first |
+| `npm run typecheck` and `npm run lint` | Code checks |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Browser tests use the Chrome already on your computer.
 
-## Learn More
+## Good to know
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-=======
-# pikup-web
->>>>>>> 70748bd2b14a12540d01d67f20ce51aee317e6d0
+- Facts such as the phone number, address and store links live in `app/content/facts.ts`. Change them only there.
+- `npm run qr -- poster-name` makes a QR code for one poster in `public/qr/`.
+- `node scripts/make-images.mjs` remakes the sharing picture and app icon. Start the development server first.
+- The host must serve `build/client`, and `404.html` with a 404 status for unknown addresses.

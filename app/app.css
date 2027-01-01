@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "@fontsource-variable/sen";
+
+@theme {
+  --color-pikup: #fe7622;
+  --color-peach: #fff0e6;
+  --color-navy: #191c2f;
+  --color-slate: #5b5f75;
+  --color-mist: #f6f6f8;
+  --color-line: #e8e8ee;
+  --font-sans: "Sen Variable", system-ui, sans-serif;
+  --tracking-display: -0.045em;
+  --radius-card: 1.75rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-white font-sans text-navy antialiased; }
+  h1, h2, h3 { @apply font-extrabold tracking-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 3px; border-radius: 0.5rem; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-6xl px-5; }
+@utility display { @apply text-4xl leading-[1.02] md:text-6xl; }
+
+/* One small entrance for the hero. Everything else stays still until scrolled to. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: var(--d, 0s); }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .read-word { animation: read linear both; animation-timeline: --read; animation-range: cover calc(22% + var(--i) * 1.6%) cover calc(28% + var(--i) * 1.6%); }
+    .read { view-timeline: --read; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes read { from { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
